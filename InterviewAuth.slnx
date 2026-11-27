@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="InterviewAuth.Api/InterviewAuth.Api.csproj" />
+  <Project Path="InterviewAuth.Client/InterviewAuth.Client.csproj" />
+</Solution>

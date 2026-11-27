@@ -1,0 +1,76 @@
+﻿@page "/"
+@using System.Net.Http.Json
+@using InterviewAuth.Client.Models
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<div class="login-container">
+    <div class="login-card">
+
+        <h2>Welcome Back</h2>
+        <p>Please login to your account</p>
+
+        <input class="form-control"
+               placeholder="Username"
+               @bind="username" />
+
+        <input class="form-control"
+               type="password"
+               placeholder="Password"
+               @bind="password" />
+
+        <button class="btn btn-primary w-100"
+                @onclick="LoginUser">
+            Login
+        </button>
+
+        <p class="message">@message</p>
+
+        <p>
+            Don't have an account?
+            <a href="/register">Register</a>
+        </p>
+
+    </div>
+</div>
+
+@code {
+    private string username = "";
+    private string password = "";
+    private string message = "";
+
+    private async Task LoginUser()
+    {
+        var request = new AuthRequest
+        {
+            Username = username,
+            PasswordHash = password
+        };
+
+        var response = await Http.PostAsJsonAsync(
+            "api/auth/login", request
+        );
+
+        var result = await response.Content
+            .ReadFromJsonAsync<AuthResponse>();
+
+        if (result == null)
+        {
+            message = "Terjadi kesalahan.";
+            return;
+        }
+
+        if (result.Success)
+        {
+            Navigation.NavigateTo("/welcome");
+        }
+        else if (result.IsLocked)
+        {
+            Navigation.NavigateTo("/lockscreen");
+        }
+        else
+        {
+            message = result.Message;
+        }
+    }
+}

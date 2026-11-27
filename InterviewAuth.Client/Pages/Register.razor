@@ -1,0 +1,67 @@
+﻿@page "/register"
+@using System.Net.Http.Json
+@using InterviewAuth.Client.Models
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<div class="login-container">
+    <div class="login-card">
+
+        <h2>Create Account</h2>
+        <p>Register your account</p>
+
+        <input class="form-control"
+               placeholder="Username"
+               @bind="username" />
+
+        <input class="form-control"
+               type="password"
+               placeholder="Password"
+               @bind="password" />
+
+        <button class="btn btn-primary w-100"
+                @onclick="RegisterUser">
+            Register
+        </button>
+
+        <p class="message">@message</p>
+
+        <p>
+            Already have an account?
+            <a href="/">Login</a>
+        </p>
+
+    </div>
+</div>
+
+@code {
+    private string username = "";
+    private string password = "";
+    private string message = "";
+
+    private async Task RegisterUser()
+    {
+        var request = new AuthRequest
+        {
+            Username = username,
+            PasswordHash = password
+        };
+
+        var response = await Http.PostAsJsonAsync(
+            "api/auth/register", request
+        );
+
+        var result = await response.Content
+            .ReadFromJsonAsync<AuthResponse>();
+
+        if (result != null)
+        {
+            message = result.Message;
+
+            if (result.Success)
+            {
+                Navigation.NavigateTo("/");
+            }
+        }
+    }
+}

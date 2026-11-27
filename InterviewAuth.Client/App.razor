@@ -1,0 +1,14 @@
+﻿
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" />
+        <FocusOnNavigate RouteData="@routeData"
+                         Selector="h1" />
+    </Found>
+    <NotFound>
+        <LayoutView>
+            <p>404 - Page Not Found</p>
+            <a href="/">Back to Login</a>
+        </LayoutView>
+    </NotFound>
+</Router>
